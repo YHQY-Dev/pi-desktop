@@ -1,41 +1,42 @@
 # Pi Desktop
 
-**把 [Pi Web](https://github.com/agegr/pi-web) 放进独立的 Windows 窗口。** 打开应用就能继续本地会话，不用每天开终端、记端口或在浏览器里找标签页。关闭窗口后可以让任务留在后台，完成时从 Windows 通知里看到项目和会话名。
+在独立的 Windows 窗口中使用 [Pi Web](https://github.com/agegr/pi-web)。打开应用即可启动本地服务，隐藏到托盘后任务继续运行，完成时可通过 Windows 通知提醒你。
 
-[**下载安装版（Windows x64）**](https://github.com/YHQY-Dev/pi-desktop/releases/latest/download/Pi-Desktop-Setup.exe) · [下载便携版](https://github.com/YHQY-Dev/pi-desktop/releases/latest/download/Pi-Desktop.exe) · [查看更新记录](https://github.com/YHQY-Dev/pi-desktop/releases)
+**[下载安装版（推荐）](https://github.com/YHQY-Dev/pi-desktop/releases/latest/download/Pi-Desktop-Setup.exe)** · [下载便携版](https://github.com/YHQY-Dev/pi-desktop/releases/latest/download/Pi-Desktop.exe) · [更新记录](https://github.com/YHQY-Dev/pi-desktop/releases)
 
-## 第一次使用
+## 首次使用
 
-1. 准备 Windows 10 / 11 x64 和 [Node.js](https://nodejs.org/)（22.19.0 或更高版本，包含 npm）。建议使用当前 LTS 版本。
-2. 推荐下载 **`Pi-Desktop-Setup.exe`**。安装程序会按需引导安装 Microsoft Edge WebView2 Runtime。便携版无需安装桌面端，但仍需 WebView2、Node.js 和 npm。
-3. 启动 Pi Desktop。若本机还没有 `@agegr/pi-web`，确认后应用会通过 npm 为当前用户全局安装。首次下载需要联网。
-4. 在 Pi Web 中按提示配置模型和账号。已有的本地 Pi Web 配置可继续使用；桌面窗口和浏览器的登录状态相互独立。
+1. 在 Windows 10 / 11 x64 上安装 [Node.js](https://nodejs.org/)（22.19.0 或更高版本，含 npm）。
+2. 下载并打开 Pi Desktop。首次使用推荐安装版，可自动更新并按需安装 WebView2。
+3. 如果还没有 Pi Web，按提示确认安装，然后在 Pi Web 中配置模型和账号。
 
-Pi Desktop 是独立的桌面客户端，不是 Pi Web 官方发行版，不提供模型、API 密钥或额度。此仓库只提供使用说明和发布文件，不包含应用源码。
+[反馈问题](https://github.com/YHQY-Dev/pi-desktop/issues) · Pi Desktop 是独立开发的客户端，非 Pi Web 官方发行版。
 
-## 日常使用
+<details>
+<summary>Tabler Icons · MIT 许可</summary>
 
-| 我想… | 操作 |
-| --- | --- |
-| 让任务在后台继续 | 在偏好设置中打开「关闭窗口时隐藏到托盘」，然后点窗口右上角的关闭按钮。不要选择「退出」。 |
-| 找到正在运行的窗口 | 点击系统托盘中的蓝色 π 图标。再次启动应用也会唤起现有窗口。 |
-| 确认通知能否显示 | 托盘 → 设置与状态 → 偏好设置 → 发送测试通知。通知可能在锁屏显示项目名和会话名。 |
-| 使用已有的 Pi Web | 将端口设为已有本地服务的端口，默认 `30141`。验证通过后应用会连接它，退出时不会关闭外部服务。 |
-| 完全关闭 | 从托盘选择「退出」。应用会停止自己启动的 Pi Web，请先确认任务已完成。 |
+```text
+MIT License
 
-## 两种更新，有什么区别？
+Copyright (c) 2020-2026 Paweł Kuna
 
-- **Pi Desktop**：从 0.1.2 起，默认在启动时检查本仓库的最新正式版，也可从托盘手动检查。从 0.1.3 起，安装版在后台下载并验证更新签名和文件摘要。看到「已就绪」后，点击一次「立即更新并重开」即可静默升级，不用再走安装向导。升级期间会临时保留后台 Pi Web 进程。请先保存窗口里未发送的内容。
-- **Pi Web**：单独检查和更新 npm 安装的服务。此操作需要重启服务，请先等正在执行的任务结束。
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-**从旧版升级？** 0.1.2 可从托盘选择「检查桌面更新」，按旧版提示确认。0.1.1 请保持应用运行，下载并运行最新安装包。安装程序会识别已注册的旧版，直接在原目录静默升级。若安装中断，请在 10 分钟内修复安装并从原目录重新启动。先卸载、手动退出或从更早版本升级不能保活。
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-**便携版**会提示新版本，请在任务结束后退出应用并手动替换文件。要使用一键安装更新，请改用安装版。
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
-## 常见问题
-
-- **打不开页面？** 在托盘的「设置与状态」中查看运行记录。确认 Node.js、npm 可用，且端口没有被其他程序占用。
-- **没看到通知？** 检查 Windows 通知权限和勿扰模式。任务通知依赖桌面窗口已订阅的会话，未订阅的会话可能不会提醒。
-- **如何校验下载？** 在下载目录打开 PowerShell，运行 `Get-FileHash .\Pi-Desktop-Setup.exe -Algorithm SHA256`，与同一版本 `SHA256SUMS.txt` 对照。`latest.json` 是应用读取的签名更新清单，无需手动下载。
-
-[反馈问题](https://github.com/YHQY-Dev/pi-desktop/issues) 时请附上 Windows、Pi Desktop 和 Pi Web 版本，以及能复现问题的步骤。请勿公开密钥、登录链接、会话内容或包含个人信息的日志。
+</details>
